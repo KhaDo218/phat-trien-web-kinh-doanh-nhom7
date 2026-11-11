@@ -1551,3 +1551,44 @@ body > #header.home-header-visible{
     }
 }
 
+
+/* ----- 3–4. Shop the Room và slider sản phẩm nổi bật: màn hình nhỏ ----- */
+@media (max-width: 1024px){
+    .featured-track{
+        grid-auto-columns: calc((100% - 48px) / 3);
+    }
+    .str-layout{
+        grid-template-columns: 1fr;
+        gap: 32px;
+        min-height: 0;
+    }
+    .str-intro{
+        padding-right: 0;
+    }
+    .str-steps{
+        width: auto;
+        margin-left: 0;
+    }
+    .str-steps li:nth-child(n){
+        transform: none;
+    }
+}
+@media (max-width: 768px){
+    .featured-track{
+        grid-auto-columns: calc((100% - 16px) / 2);
+        gap: 16px;
+    }
+}
+@media (max-width: 560px){
+    /* Điện thoại: mỗi lần thấy trọn 1 thẻ và hé thẻ kế tiếp để biết còn vuốt được */
+    .featured-track{
+        grid-auto-columns: 78%;
+        scroll-snap-type: x mandatory;
+    }
+    .featured-track .product-card{
+        scroll-snap-align: start;
+    }
+    .str-steps li{
+        min-height: 0;
+    }
+}
